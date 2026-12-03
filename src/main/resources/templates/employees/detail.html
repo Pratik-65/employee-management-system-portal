@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head(${employee.fullName})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('employees')}"></nav>
+
+<main class="container py-4">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h1 class="h3 mb-0" th:text="${employee.fullName}">Employee</h1>
+            <span class="text-muted" th:text="${employee.empCode} + ' · ' + ${employee.designation}">EMP100000</span>
+        </div>
+        <div class="d-flex gap-2 no-print">
+            <a class="btn btn-outline-secondary" th:href="@{/employees}">Back</a>
+            <button type="button" class="btn btn-outline-secondary" onclick="window.print()">Print</button>
+            <a class="btn btn-accent" th:href="@{/employees/{id}/edit(id=${employee.id})}">Edit</a>
+            <form method="post" th:action="@{/employees/{id}/delete(id=${employee.id})}"
+                  sec:authorize="hasRole('ADMIN')"
+                  onsubmit="return confirm('Delete this employee permanently?');">
+                <button type="submit" class="btn btn-outline-danger">Delete</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="detail-label">Department</div>
+                    <div th:text="${employee.department.name}">Department</div>
+                </div>
+                <div class="col-md-4">
+                    <div class="detail-label">Salary</div>
+                    <div th:text="'₹ ' + ${#numbers.formatDecimal(employee.salary, 1, 'COMMA', 2, 'POINT')}">₹ 0.00</div>
+                </div>
+                <div class="col-md-4">
+                    <div class="detail-label">Highest education</div>
+                    <div th:text="${employee.education}">B.Tech</div>
+                </div>
+                <div class="col-md-4">
+                    <div class="detail-label">Father's name</div>
+                    <div th:text="${employee.fatherName}">Name</div>
+                </div>
+                <div class="col-md-4">
+                    <div class="detail-label">Date of birth</div>
+                    <div th:text="${#temporals.format(employee.dateOfBirth, 'dd MMM yyyy')}">01 Jan 2000</div>
+                </div>
+                <div class="col-md-4">
+                    <div class="detail-label">Aadhaar</div>
+                    <div th:text="${employee.maskedAadhaar}">XXXX XXXX 0000</div>
+                </div>
+                <div class="col-md-4">
+                    <div class="detail-label">Phone</div>
+                    <div th:text="${employee.phone}">9000000000</div>
+                </div>
+                <div class="col-md-4">
+                    <div class="detail-label">Email</div>
+                    <div th:text="${employee.email}">name@example.com</div>
+                </div>
+                <div class="col-md-4">
+                    <div class="detail-label">Added on</div>
+                    <div th:text="${#temporals.format(employee.createdAt, 'dd MMM yyyy')}">01 Jan 2026</div>
+                </div>
+                <div class="col-12">
+                    <div class="detail-label">Address</div>
+                    <div th:text="${employee.address}">Address</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

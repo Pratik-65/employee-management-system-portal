@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('404')}"></head>
+<body>
+<div class="login-wrap">
+    <div class="card login-card shadow-sm text-center">
+        <div class="card-body p-4">
+            <h1 class="display-5 mb-2">404</h1>
+            <p class="text-muted">We could not find what you were looking for.</p>
+            <a class="btn btn-accent" th:href="@{/dashboard}">Back to dashboard</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

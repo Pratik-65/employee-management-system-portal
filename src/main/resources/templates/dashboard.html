@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('dashboard')}"></nav>
+
+<main class="container py-4">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <h1 class="h3 mb-4">Dashboard</h1>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="card stat-card"><div class="card-body">
+                <div class="text-muted small">Employees</div>
+                <div class="stat-value" th:text="${stats.totalEmployees}">0</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card stat-card"><div class="card-body">
+                <div class="text-muted small">Departments</div>
+                <div class="stat-value" th:text="${stats.totalDepartments}">0</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card stat-card"><div class="card-body">
+                <div class="text-muted small">Monthly payroll</div>
+                <div class="stat-value" th:text="'₹ ' + ${#numbers.formatDecimal(stats.monthlyPayroll, 1, 'COMMA', 2, 'POINT')}">₹ 0.00</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card stat-card"><div class="card-body">
+                <div class="text-muted small">Average salary</div>
+                <div class="stat-value" th:text="'₹ ' + ${#numbers.formatDecimal(stats.averageSalary, 1, 'COMMA', 2, 'POINT')}">₹ 0.00</div>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card">
+                <div class="card-header bg-white fw-semibold">Headcount by department</div>
+                <div class="card-body">
+                    <p class="text-muted mb-0" th:if="${#lists.isEmpty(stats.headcount)}">No departments yet.</p>
+                    <div class="mb-3" th:each="row : ${stats.headcount}">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span th:text="${row.name}">Engineering</span>
+                            <span th:text="${row.total}">0</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill"
+                                 th:style="'width:' + ${stats.maxHeadcount > 0 ? row.total * 100 / stats.maxHeadcount : 0} + '%'"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card">
+                <div class="card-header bg-white fw-semibold">Recently added</div>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                        <tr><th>ID</th><th>Name</th><th>Department</th><th>Added</th></tr>
+                        </thead>
+                        <tbody>
+                        <tr th:if="${#lists.isEmpty(stats.recentJoiners)}">
+                            <td colspan="4" class="text-muted text-center py-3">No employees yet.</td>
+                        </tr>
+                        <tr th:each="e : ${stats.recentJoiners}">
+                            <td th:text="${e.empCode}">EMP100000</td>
+                            <td><a th:href="@{/employees/{id}(id=${e.id})}" th:text="${e.fullName}">Name</a></td>
+                            <td th:text="${e.department.name}">Department</td>
+                            <td th:text="${#temporals.format(e.createdAt, 'dd MMM yyyy')}">01 Jan 2026</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

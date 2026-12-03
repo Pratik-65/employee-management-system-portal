@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Employees')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('employees')}"></nav>
+
+<main class="container py-4">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Employees</h1>
+        <a class="btn btn-accent no-print" th:href="@{/employees/new}">Add employee</a>
+    </div>
+
+    <form class="row g-2 mb-3 no-print" method="get" th:action="@{/employees}">
+        <div class="col-md-5">
+            <input type="text" class="form-control" name="keyword" th:value="${keyword}"
+                   placeholder="Search by name, ID, email or designation">
+        </div>
+        <div class="col-md-4">
+            <select class="form-select" name="departmentId">
+                <option value="">All departments</option>
+                <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}"
+                        th:selected="${departmentId != null and departmentId == d.id}"></option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-dark">Search</button>
+            <a class="btn btn-outline-secondary" th:href="@{/employees}">Reset</a>
+            <button type="button" class="btn btn-outline-secondary" onclick="window.print()">Print</button>
+        </div>
+    </form>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>ID</th><th>Name</th><th>Department</th><th>Designation</th>
+                    <th>Phone</th><th class="text-end">Salary</th><th class="no-print"></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${employees.empty}">
+                    <td colspan="7" class="text-center text-muted py-4">No employees match your search.</td>
+                </tr>
+                <tr th:each="e : ${employees.content}">
+                    <td th:text="${e.empCode}">EMP100000</td>
+                    <td><a th:href="@{/employees/{id}(id=${e.id})}" th:text="${e.fullName}">Name</a></td>
+                    <td th:text="${e.department.name}">Department</td>
+                    <td th:text="${e.designation}">Designation</td>
+                    <td th:text="${e.phone}">9000000000</td>
+                    <td class="text-end" th:text="'₹ ' + ${#numbers.formatDecimal(e.salary, 1, 'COMMA', 2, 'POINT')}">₹ 0.00</td>
+                    <td class="text-end text-nowrap no-print">
+                        <a class="btn btn-sm btn-outline-secondary" th:href="@{/employees/{id}/edit(id=${e.id})}">Edit</a>
+                        <form class="d-inline" method="post" th:action="@{/employees/{id}/delete(id=${e.id})}"
+                              sec:authorize="hasRole('ADMIN')"
+                              onsubmit="return confirm('Delete this employee permanently?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-3 no-print">
+        <span class="text-muted small">
+            <span th:text="${employees.totalElements}">0</span> employee(s) found
+        </span>
+        <nav th:if="${employees.totalPages > 1}">
+            <ul class="pagination mb-0">
+                <li class="page-item" th:classappend="${employees.first} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/employees(page=${employees.number - 1}, keyword=${keyword}, departmentId=${departmentId})}">Previous</a>
+                </li>
+                <li class="page-item" th:each="i : ${#numbers.sequence(0, employees.totalPages - 1)}"
+                    th:classappend="${i == employees.number} ? 'active'">
+                    <a class="page-link" th:text="${i + 1}"
+                       th:href="@{/employees(page=${i}, keyword=${keyword}, departmentId=${departmentId})}">1</a>
+                </li>
+                <li class="page-item" th:classappend="${employees.last} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/employees(page=${employees.number + 1}, keyword=${keyword}, departmentId=${departmentId})}">Next</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</main>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

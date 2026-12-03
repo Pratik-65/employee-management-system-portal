@@ -1,0 +1,88 @@
+:root {
+    --ems-ink: #1f2933;
+    --ems-nav: #263238;
+    --ems-accent: #00897b;
+    --ems-soft: #f4f6f8;
+}
+
+body {
+    background: var(--ems-soft);
+    color: var(--ems-ink);
+}
+
+.app-navbar {
+    background: var(--ems-nav);
+}
+
+.app-navbar .navbar-brand {
+    letter-spacing: .3px;
+}
+
+.app-navbar .nav-link.active {
+    color: #fff;
+    border-bottom: 2px solid var(--ems-accent);
+}
+
+.btn-accent {
+    background: var(--ems-accent);
+    border-color: var(--ems-accent);
+    color: #fff;
+}
+
+.btn-accent:hover {
+    background: #00796b;
+    border-color: #00796b;
+    color: #fff;
+}
+
+.stat-card {
+    border: 0;
+    border-left: 4px solid var(--ems-accent);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+}
+
+.stat-card .stat-value {
+    font-size: 1.7rem;
+    font-weight: 600;
+}
+
+.bar-track {
+    background: #e3e8ec;
+    border-radius: 4px;
+    height: 14px;
+}
+
+.bar-fill {
+    background: var(--ems-accent);
+    border-radius: 4px;
+    height: 14px;
+}
+
+.login-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 380px;
+}
+
+.detail-label {
+    color: #6b7785;
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+    }
+}
